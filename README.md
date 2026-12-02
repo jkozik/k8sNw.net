@@ -1,5 +1,29 @@
 # k8sNw.net
 
+> **⚠️ DEPRECATED — retired 2026-12-02.** This deployment is no longer running.
+>
+> **napervilleweather.net** is now served by **[WeeWX](https://weewx.com/) with the DivumWX skin**
+> at `192.168.100.174:8088`, outside this Kubernetes cluster. Cloudflare points the hostname
+> straight at that port.
+>
+> **Why it was retired:** the old site template was no longer supported, and `jkozik/nw.net:v1`
+> ran **PHP 7.2** (end of life since 2020). It was still exposed to the PHP2Shell RCE
+> CVE-2026-109618 (see `NOTED.md`), and the ConfigMap mitigation covered only CVE-2026-109619.
+>
+> **Removed from the cluster:** `deployment/nwnet`, `service/nwnet` (NodePort 31052) and
+> `httproute/nwnet-route`.
+>
+> **Kept, because other sites still use them:**
+> - PVC `nwcom-persistent-storage`: owned by and still mounted by [k8sNw.com](https://github.com/jkozik/k8sNw.com).
+> - ConfigMap `php-cve-2026-109619`: mounted by nwcom and nwrtlsdr.
+>
+> **Don't run `kubectl apply -f .` or `kubectl delete -f .` in this directory.** `apply` would
+> bring the vulnerable site back. `delete` would remove the shared ConfigMap, and nwcom and
+> nwrtlsdr would then fail to start on their next restart.
+>
+> The manifests below are kept unchanged for reference only. A copy of the route also exists in
+> the gatewayapi repo (`routes/nwnet-httproute.yaml`). Don't re-apply it.
+
 Setup napervilleweather.net in a kubernetes cluster as deployment named nwnet; expose as
 service nwnet; connect to the internet as napervilleweather.net through an HTTPRoute pointing
 to the Envoy Gateway. Get realtime weather data from an NFS mount through the PV/PVC named

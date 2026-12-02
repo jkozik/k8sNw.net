@@ -38,9 +38,16 @@ spec:
         - containerPort: 80
           name: nwnet
         volumeMounts:
+        - name: php-cve-2026-109619
+          mountPath: /usr/local/etc/php/conf.d/zz-cve-2026-109619.ini
+          subPath: zz-cve-2026-109619.ini
+          readOnly: true
         - name: nwcom-persistent-storage
           mountPath: "/var/www/html/mount" 
       volumes:
+      - name: php-cve-2026-109619
+        configMap:
+          name: php-cve-2026-109619
       - name: nwcom-persistent-storage
         persistentVolumeClaim:
           claimName: nwcom-persistent-storage
