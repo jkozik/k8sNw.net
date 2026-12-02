@@ -21,8 +21,8 @@
 > bring the vulnerable site back. `delete` would remove the shared ConfigMap, and nwcom and
 > nwrtlsdr would then fail to start on their next restart.
 >
-> The manifests below are kept unchanged for reference only. A copy of the route also exists in
-> the gatewayapi repo (`routes/nwnet-httproute.yaml`). Don't re-apply it.
+> The manifests below are kept unchanged for reference only. The copy of the route in the
+> gatewayapi repo (`routes/nwnet-httproute.yaml`) was deleted on 2026-12-02.
 
 Setup napervilleweather.net in a kubernetes cluster as deployment named nwnet; expose as
 service nwnet; connect to the internet as napervilleweather.net through an HTTPRoute pointing
